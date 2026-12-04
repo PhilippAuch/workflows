@@ -47,7 +47,7 @@ jobs:
           command: cd ${{ inputs.subfolder }} && npm run build --if-present
 
       - name: Check all dependencies are needed
-        run: cd ${{ inputs.subfolder }} && npm pkg set 'overrides.oxc-parser=0.140.0' && npm install --no-save && npx knip@6.50.0 --debug
+        run: cd ${{ inputs.subfolder }} && npm pkg set 'overrides.oxc-parser=0.140.0' && npm install --no-save knip@6.50.0 && npx --no-install knip --debug
 
       - name: Check if playwright is used
         id: check_playwright
